@@ -24,7 +24,7 @@ export const obtenerRutaPorId = (rutas, id) => {
 // =====================================================================
 export const agregarRuta = (rutas, rutaNueva) => {
   // Tu código aquí
-  return rutas.length === 0 ? [...rutas, {id: 1 ,...rutaNueva}] : [...rutas, {id: rutas[rutas.length - 1].id + 1 ,...rutaNueva}]
+  return rutas.length === 0 ? [...rutas, { id: 1, ...rutaNueva }] : [...rutas, { id: rutas[rutas.length - 1].id + 1, ...rutaNueva }]
 };
 
 // =====================================================================
@@ -41,7 +41,7 @@ export const eliminarRuta = (rutas, id) => {
 export const actualizarRuta = (rutas, datos) => {
   // Tu código aquí
   return [...rutas].map(ruta => {
-    if(ruta.id === datos.id){
+    if (ruta.id === datos.id) {
       return [ruta.id, ...datos, ...ruta]
     }
     return ruta
@@ -54,8 +54,8 @@ export const actualizarRuta = (rutas, datos) => {
 export const alternarRealizada = (rutas, id) => {
   // Tu código aquí
   return [...rutas].map(ruta => {
-    if(ruta.id === id){
-      return [...ruta, {realizada: realizada ? false : true}]
+    if (ruta.id === id) {
+      return [...ruta, { realizada: realizada ? false : true }]
     }
     return ruta
   })
@@ -95,24 +95,24 @@ export const ordenarRutas = (rutas, campo, orden = 'ascendente') => {
   // Tu código aquí
   switch (campo.toLocaleLowerCase().trim()) {
     case 'nombre':
-      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a,b) => a.nombre.localeCompare(b.nombre))
-      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a,b) => b.nombre.localeCompare(a.nombre))
+      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a, b) => a.nombre.localeCompare(b.nombre))
+      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a, b) => b.nombre.localeCompare(a.nombre))
       return rutas
     case 'provincia':
-      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a,b) => a.provincia.localeCompare(b.provincia))
-      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a,b) => b.provincia.localeCompare(a.provincia))
+      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a, b) => a.provincia.localeCompare(b.provincia))
+      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a, b) => b.provincia.localeCompare(a.provincia))
       return rutas
     case 'distanciaKm':
-      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a,b) => a.distanciaKm - b.distanciaKm)
-      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a,b) => b.distanciaKm - a.distanciaKm)
+      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a, b) => a.distanciaKm - b.distanciaKm)
+      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a, b) => b.distanciaKm - a.distanciaKm)
       return rutas
     case 'desnivel':
-      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a,b) => a.desnivel - b.desnivel)
-      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a,b) => b.desnivel - a.desnivel)
+      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a, b) => a.desnivel - b.desnivel)
+      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a, b) => b.desnivel - a.desnivel)
       return rutas
     case 'horas':
-      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a,b) => a.horas - b.horas)
-      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a,b) => b.horas - a.horas)
+      if (orden.toLocaleLowerCase().trim() === 'ascendente') return [...rutas].sort((a, b) => a.horas - b.horas)
+      if (orden.toLocaleLowerCase().trim() === 'descendente') return [...rutas].sort((a, b) => b.horas - a.horas)
       return rutas
     default:
       return rutas
@@ -124,7 +124,10 @@ export const ordenarRutas = (rutas, campo, orden = 'ascendente') => {
 // =====================================================================
 export const obtenerProvincias = (rutas) => {
   // Tu código aquí
-  return [...rutas].map(ruta => ruta.nombre).sort((a,b) => a.localeCompare(b))
+  return [...rutas]
+    .map((ruta) => ruta.provincia)
+    .filter((provincia, i, provincias) => provincias.indexOf(provincia) === i)
+    .sort((a, b) => a.localeCompare(b))
 };
 
 // =====================================================================
@@ -160,7 +163,7 @@ export const rutaMasLarga = (rutas) => {
 // =====================================================================
 export const calcularVelocidades = (rutas) => {
   // Tu código aquí
-  return [...rutas].map(ruta => ruta ? {...ruta, velocidad: (ruta.distanciaKm/ruta.horas).toFixed(1)} : ruta)
+  return [...rutas].map(ruta => ruta ? { ...ruta, velocidad: (ruta.distanciaKm / ruta.horas).toFixed(1) } : ruta)
 };
 
 // =====================================================================
@@ -173,6 +176,6 @@ export const resumenRutas = (rutas) => {
     realizadas: [...rutas].filter(ruta => ruta.realizada).length,
     pendientes: [...rutas].filter(ruta => !ruta.realizada).length,
     kmTotales: kilometrosRealizados(rutas),
-    desnivelMedio: rutas.length === 0 ? 0 : Math.round([...rutas].reduce((acumulador, ruta) => acumulador + ruta.desnivel, 0)/rutas.length)
+    desnivelMedio: rutas.length === 0 ? 0 : Math.round([...rutas].reduce((acumulador, ruta) => acumulador + ruta.desnivel, 0) / rutas.length)
   }
 };

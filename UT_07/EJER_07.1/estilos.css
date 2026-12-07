@@ -1,0 +1,99 @@
+/* estilos.css · Banco de pruebas de la tienda (se entrega hecho) */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f4f2ec;
+  color: #1f2933;
+}
+
+header { background: #14213d; color: #f7f5ef; padding: 24px 32px; }
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #c9d3e3; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+h2 { margin: 40px 0 16px; color: #14213d; border-bottom: 3px solid #e8a33d; padding-bottom: 8px; }
+
+/* Cuadrícula de tarjetas */
+.banco {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.ejercicio {
+  background: #fffefb;
+  border: 1px solid #ddd8cb;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ejercicio.ancho { grid-column: 1 / -1; }
+.ejercicio h3 { margin: 0; font-size: 1.05rem; color: #14213d; }
+.funcion { margin: 0; font-family: Consolas, monospace; font-size: 0.85rem; color: #2f6db5; }
+.nota { margin: 0; font-size: 0.9rem; color: #6b7280; }
+.botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.formulario { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: #4a5568; }
+label.casilla { flex-direction: row; align-items: center; gap: 8px; }
+input, select { padding: 6px 8px; border: 1px solid #c4bfb2; border-radius: 6px; font: inherit; }
+
+button {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #14213d;
+  color: #f7f5ef;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #2f6db5; }
+
+/* Zonas de salida */
+output, .salida {
+  min-height: 1.5em;
+  margin: 0;
+  padding: 8px 12px;
+  background: #f4f2ec;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.salida:empty, output:empty { display: none; }
+ul.salida, ol.salida { padding-left: 32px; font-weight: 400; }
+dl.salida { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-weight: 400; }
+dl.salida dt { font-weight: 600; }
+dl.salida dd { margin: 0; }
+table.salida { border-collapse: collapse; font-weight: 400; }
+table.salida td { padding: 4px 12px 4px 0; }
+
+/* Mensajes */
+.valido { color: #2e7d4f; }
+.invalido { color: #a23b2a; }
+
+/* Tabla del almacén */
+.almacen { background: #fffefb; border: 1px solid #ddd8cb; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+#tabla-productos { width: 100%; border-collapse: collapse; }
+#tabla-productos th { text-align: left; background: #14213d; color: #f7f5ef; padding: 8px 12px; }
+#tabla-productos td { padding: 8px 12px; border-bottom: 1px solid #ece8dd; }
+.mensaje { margin: 12px 0 0; min-height: 1.4em; font-weight: 600; }
+
+/* Clases que se ponen y quitan desde JavaScript (parte 2) */
+.agotado { background: #fde2e2; color: #8a8f98; }
+.agotado .celda-stock { color: #a23b2a; font-weight: 700; }
+.rebajado { color: #2e7d4f; font-weight: 700; }
+.error { background: #fbd5cc; }
+.insignia {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e8a33d;
+  color: #14213d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}

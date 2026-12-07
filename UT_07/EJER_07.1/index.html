@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco de pruebas · Tienda</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Banco de pruebas de la tienda</h1>
+    <p>Cada tarjeta es un ejercicio: al pulsar su botón se llama a una función del servicio y su resultado se inserta en la página.</p>
+  </header>
+
+  <main>
+    <!-- ============================================================ -->
+    <!-- PARTE 1 · INSERTAR LO QUE DEVUELVEN LAS FUNCIONES             -->
+    <!-- ============================================================ -->
+    <h2>Parte 1 · Mostrar lo que devuelven las funciones</h2>
+
+    <section class="banco">
+      <article class="ejercicio" id="ej01">
+        <h3>1 · Valor del almacén</h3>
+        <p class="funcion">valorAlmacen(inventario)</p>
+        <button id="btn-valor">Calcular</button>
+        <output id="salida-valor"></output>
+      </article>
+
+      <article class="ejercicio" id="ej02">
+        <h3>2 · Precio medio</h3>
+        <p class="funcion">precioMedio(inventario)</p>
+        <button id="btn-media">Calcular</button>
+        <output id="salida-media"></output>
+      </article>
+
+      <article class="ejercicio" id="ej03">
+        <h3>3 · Producto más caro</h3>
+        <p class="funcion">productoMasCaro(inventario)</p>
+        <button id="btn-caro">Mostrar</button>
+        <p id="salida-caro" class="salida"></p>
+      </article>
+
+      <article class="ejercicio" id="ej04">
+        <h3>4 · Productos por categoría</h3>
+        <p class="funcion">contarPorCategoria(inventario)</p>
+        <button id="btn-categorias">Contar</button>
+        <ul id="lista-categorias" class="salida"></ul>
+      </article>
+
+      <article class="ejercicio" id="ej05">
+        <h3>5 · Productos agotados</h3>
+        <p class="funcion">productosAgotados(inventario)</p>
+        <button id="btn-agotados">Mostrar</button>
+        <ul id="lista-agotados" class="salida"></ul>
+      </article>
+
+      <article class="ejercicio" id="ej06">
+        <h3>6 · Productos en oferta</h3>
+        <p class="funcion">productosEnOferta(inventario)</p>
+        <button id="btn-ofertas">Mostrar</button>
+        <ul id="lista-ofertas" class="salida"></ul>
+      </article>
+
+      <article class="ejercicio" id="ej07">
+        <h3>7 · Ficha de un producto</h3>
+        <p class="funcion">obtenerProductoPorId(inventario, id)</p>
+        <label>Id <input type="number" id="id-ficha" value="3" min="1"></label>
+        <button id="btn-ficha">Buscar</button>
+        <dl id="ficha" class="salida"></dl>
+      </article>
+
+      <article class="ejercicio" id="ej08">
+        <h3>8 · Buscar por nombre</h3>
+        <p class="funcion">buscarProductos(inventario, texto)</p>
+        <label>Texto <input type="text" id="texto-busqueda" value="monitor"></label>
+        <button id="btn-buscar">Buscar</button>
+        <ul id="lista-busqueda" class="salida"></ul>
+      </article>
+
+      <article class="ejercicio" id="ej09">
+        <h3>9 · Filtrar por categoría</h3>
+        <p class="funcion">filtrarPorCategoria(inventario, categoria)</p>
+        <label>Categoría <select id="select-categoria"></select></label>
+        <button id="btn-filtrar">Filtrar</button>
+        <ul id="lista-filtrada" class="salida"></ul>
+      </article>
+
+      <article class="ejercicio" id="ej10">
+        <h3>10 · Ordenar la lista</h3>
+        <p class="funcion">ordenarProductos(inventario, campo)</p>
+        <div class="botones">
+          <button class="btn-ordenar" data-campo="nombre">Por nombre</button>
+          <button class="btn-ordenar" data-campo="precio">Por precio</button>
+          <button class="btn-ordenar" data-campo="stock">Por stock</button>
+        </div>
+        <ol id="lista-ordenada" class="salida"></ol>
+      </article>
+
+      <article class="ejercicio" id="ej11">
+        <h3>11 · Resumen de la tienda</h3>
+        <p class="funcion">resumenTienda(inventario)</p>
+        <button id="btn-resumen">Resumir</button>
+        <table id="tabla-resumen" class="salida">
+          <tbody></tbody>
+        </table>
+      </article>
+
+      <article class="ejercicio ancho" id="ej12">
+        <h3>12 · Alta de un producto</h3>
+        <p class="funcion">validarProducto(datos) · agregarProducto(inventario, datos)</p>
+        <div class="formulario">
+          <label>Nombre <input type="text" id="alta-nombre" value="Hub USB-C"></label>
+          <label>Categoría <select id="alta-categoria"></select></label>
+          <label>Precio <input type="number" id="alta-precio" value="29.9" step="0.01"></label>
+          <label>Stock <input type="number" id="alta-stock" value="10" min="0"></label>
+          <button id="btn-alta">Dar de alta</button>
+        </div>
+        <ul id="salida-alta" class="salida"></ul>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PARTE 2 · MODIFICAR LA TABLA DEL ALMACÉN                      -->
+    <!-- ============================================================ -->
+    <h2>Parte 2 · Modificar la tabla del almacén</h2>
+
+    <section class="almacen">
+      <table id="tabla-productos">
+        <thead>
+          <tr><th>Id</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="mensaje-tabla" class="mensaje"></p>
+    </section>
+
+    <section class="banco">
+      <article class="ejercicio" id="ej13">
+        <h3>13 · Pintar la tabla</h3>
+        <p class="funcion">Al cargar la página</p>
+        <p class="nota">No tiene botón: la tabla se pinta nada más cargar.</p>
+      </article>
+
+      <article class="ejercicio" id="ej14">
+        <h3>14 · Marcar los agotados</h3>
+        <p class="funcion">productosAgotados · classList</p>
+        <button id="btn-marcar-agotados">Marcar</button>
+      </article>
+
+      <article class="ejercicio" id="ej15">
+        <h3>15 · Insignias de oferta</h3>
+        <p class="funcion">productosEnOferta · createElement</p>
+        <button id="btn-insignias">Poner insignias</button>
+      </article>
+
+      <article class="ejercicio" id="ej16">
+        <h3>16 · Retirar un producto</h3>
+        <p class="funcion">eliminarProducto · remove()</p>
+        <label>Id <input type="number" id="id-eliminar" value="5" min="1"></label>
+        <button id="btn-eliminar">Retirar</button>
+      </article>
+
+      <article class="ejercicio" id="ej17">
+        <h3>17 · Vender y reponer</h3>
+        <p class="funcion">venderProducto · reponerStock</p>
+        <label>Id <input type="number" id="id-stock" value="4" min="1"></label>
+        <label>Unidades <input type="number" id="cantidad-stock" value="2" min="1"></label>
+        <div class="botones">
+          <button id="btn-vender">Vender</button>
+          <button id="btn-reponer">Reponer</button>
+        </div>
+      </article>
+
+      <article class="ejercicio" id="ej18">
+        <h3>18 · Rebajas por categoría</h3>
+        <p class="funcion">aplicarDescuento</p>
+        <label>Categoría <select id="descuento-categoria"></select></label>
+        <label>Descuento % <input type="number" id="descuento-porcentaje" value="10" min="1" max="100"></label>
+        <button id="btn-descuento">Aplicar</button>
+      </article>
+
+      <article class="ejercicio" id="ej19">
+        <h3>19 · Poner o quitar de oferta</h3>
+        <p class="funcion">cambiarOferta</p>
+        <label>Id <input type="number" id="id-oferta" value="1" min="1"></label>
+        <button id="btn-oferta">Cambiar</button>
+      </article>
+
+      <article class="ejercicio" id="ej20">
+        <h3>20 · Ordenar la tabla</h3>
+        <p class="funcion">ordenarProductos · append()</p>
+        <label>Campo
+          <select id="orden-campo">
+            <option value="nombre">Nombre</option>
+            <option value="precio">Precio</option>
+            <option value="stock">Stock</option>
+          </select>
+        </label>
+        <label class="casilla"><input type="checkbox" id="orden-descendente"> Descendente</label>
+        <button id="btn-ordenar-tabla">Ordenar</button>
+      </article>
+
+      <article class="ejercicio" id="ej21">
+        <h3>21 · Destacar el más caro</h3>
+        <p class="funcion">productoMasCaro · style</p>
+        <button id="btn-mas-caro">Destacar</button>
+      </article>
+
+      <article class="ejercicio" id="ej22">
+        <h3>22 · Restaurar</h3>
+        <p class="funcion">productos originales</p>
+        <button id="btn-restaurar">Restaurar</button>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

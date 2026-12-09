@@ -1,24 +1,45 @@
 El usuario quiere dar de alta productos nuevos.
+
 El usuario quiere corregir los datos de un producto.
+
 El usuario quiere retirar los productos que ya no vende.
+
 El usuario quiere sumar unidades al stock de un producto cuando llega mercancía.
+
 El usuario quiere restar unidades al stock de un producto cuando vende.
+
 El usuario quiere poner un producto en oferta.
+
 El usuario quiere quitar un producto de las ofertas.
+
 El usuario quiere aplicar un descuento a todos los productos de una categoría.
+
 El usuario quiere ver la ficha de un producto concreto.
+
 El usuario quiere buscar un producto por su nombre.
+
 El usuario quiere filtrar los productos de una categoría.
+
 El usuario quiere filtrar los productos que están en oferta.
+
 El usuario quiere filtrar los productos que se han agotado.
+
 El usuario quiere ordenar la lista por nombre.
+
 El usuario quiere ordenar la lista por precio.
+
 El usuario quiere ordenar la lista por unidades.
+
 El usuario quiere contar cuántos productos tiene de cada categoría.
+
 El usuario quiere calcular el dinero que tiene en el almacén (precio de cada producto por sus unidades).
+
 El usuario quiere conocer cuál es el producto más caro.
+
 El usuario quiere obtener un resumen general de la tienda.
+
 El usuario quiere impedir que se dé de alta un producto con datos incorrectos.
+
 El usuario quiere impedir que el stock de un producto quede en negativo.
 -----------------------------------------------------------------------------------------------------------
 Cambiar

@@ -71,21 +71,30 @@ export const mostrarPares = (dl, pares) => {
 };
 
 /**
- * Rellena el <tbody> de una tabla de dos columnas con parejas [clave, valor].
- * @param {HTMLTableSectionElement} cuerpo
- * @param {Array<[string, string|number]>} pares
- */
-export const mostrarTablaPares = (cuerpo, pares) => {
-  // Ejercicio 11
-};
-
-/**
  * Añade a un <select> una <option> por cada valor (texto y value iguales).
  * @param {HTMLSelectElement} select
  * @param {string[]} valores
  */
 export const rellenarSelect = (select, valores) => {
   // Ejercicio 9
+  const todas = crearElemento('option', 'Todas')
+  valores.forEach(valor => select.appendChild(crearElemento('option', valor)))
+  select.prepend(todas)
+};
+
+/**
+ * Rellena el <tbody> de una tabla de dos columnas con parejas [clave, valor].
+ * @param {HTMLTableSectionElement} cuerpo
+ * @param {Array<[string, string|number]>} pares
+ */
+export const mostrarTablaPares = (cuerpo, pares) => {
+  // Ejercicio 11
+  cuerpo.innerHTML = ''
+  pares.forEach(([termino, valor]) => {
+    const row = cuerpo.insertRow(-1);
+    row.insertCell(0).textContent = termino;
+    row.insertCell(1).textContent = valor;
+  });
 };
 
 /**
@@ -95,6 +104,7 @@ export const rellenarSelect = (select, valores) => {
  */
 export const marcarResultado = (elemento, esCorrecto) => {
   // Ejercicio 12
+  esCorrecto ? elemento.classList.add('valido') : elemento.classList.add('invalido')
 };
 
 // =====================================================================
@@ -111,7 +121,27 @@ export const marcarResultado = (elemento, esCorrecto) => {
  */
 export const crearFila = (producto) => {
   // Ejercicio 13
-};
+  const tr = crearElemento('tr', '')
+  tr.dataset.id = producto.id
+
+  const tdId = crearElemento('td', producto.id)
+
+  const tdNombre = crearElemento('td', producto.nombre)
+  tdNombre.classList.add('celda-nombre')
+
+  const tdCategoria = crearElemento('td', producto.categoria)
+
+  const tdPrecio = crearElemento('td', formatearPrecio(producto.precio))
+  tdPrecio.classList.add('celda-precio')
+
+  const tdStock = crearElemento('td', producto.stock)
+  tdStock.classList.add('celda-stock')
+
+  tr.append(tdId, tdNombre, tdCategoria, tdPrecio, tdStock)
+
+  return tr
+}
+
 
 /**
  * Sustituye todas las filas del <tbody> de #tabla-productos por las de los productos recibidos.
@@ -119,16 +149,9 @@ export const crearFila = (producto) => {
  */
 export const pintarTabla = (productos) => {
   // Ejercicio 13
-};
-
-/**
- * Devuelve la fila de un producto o null si no está en la tabla.
- * Pista: selector de atributo  tr[data-id="3"]
- * @param {number|string} id
- * @returns {HTMLTableRowElement|null}
- */
-export const filaDe = (id) => {
-  // Ejercicio 16
+  const tbody = document.querySelector('#tabla-productos tbody')
+  tbody.innerHTML = ''
+  tbody.append(...productos.map(crearFila))
 };
 
 /**
@@ -147,5 +170,15 @@ export const ponerInsignia = (id, enOferta) => {
  * @param {boolean} [esCorrecto=true]
  */
 export const mostrarMensaje = (texto, esCorrecto = true) => {
+  // Ejercicio 16
+};
+
+/**
+ * Devuelve la fila de un producto o null si no está en la tabla.
+ * Pista: selector de atributo  tr[data-id="3"]
+ * @param {number|string} id
+ * @returns {HTMLTableRowElement|null}
+ */
+export const filaDe = (id) => {
   // Ejercicio 16
 };

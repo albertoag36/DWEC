@@ -66,7 +66,7 @@ export const mostrarPares = (dl, pares) => {
   dl.innerHTML = "";
 
   pares.forEach(([termino, valor]) => {
-    dl.append(crearElemento('dt', termino), crearElemento('dd', valor));
+    dl.append(crearElemento("dt", termino), crearElemento("dd", valor));
   });
 };
 
@@ -77,9 +77,11 @@ export const mostrarPares = (dl, pares) => {
  */
 export const rellenarSelect = (select, valores) => {
   // Ejercicio 9
-  const todas = crearElemento('option', 'Todas')
-  valores.forEach(valor => select.appendChild(crearElemento('option', valor)))
-  select.prepend(todas)
+  const todas = crearElemento("option", "Todas");
+  valores.forEach((valor) =>
+    select.appendChild(crearElemento("option", valor)),
+  );
+  select.prepend(todas);
 };
 
 /**
@@ -89,7 +91,7 @@ export const rellenarSelect = (select, valores) => {
  */
 export const mostrarTablaPares = (cuerpo, pares) => {
   // Ejercicio 11
-  cuerpo.innerHTML = ''
+  cuerpo.innerHTML = "";
   pares.forEach(([termino, valor]) => {
     const row = cuerpo.insertRow(-1);
     row.insertCell(0).textContent = termino;
@@ -104,7 +106,9 @@ export const mostrarTablaPares = (cuerpo, pares) => {
  */
 export const marcarResultado = (elemento, esCorrecto) => {
   // Ejercicio 12
-  esCorrecto ? elemento.classList.add('valido') : elemento.classList.add('invalido')
+  esCorrecto
+    ? elemento.classList.add("valido")
+    : elemento.classList.add("invalido");
 };
 
 // =====================================================================
@@ -121,27 +125,26 @@ export const marcarResultado = (elemento, esCorrecto) => {
  */
 export const crearFila = (producto) => {
   // Ejercicio 13
-  const tr = crearElemento('tr', '')
-  tr.dataset.id = producto.id
+  const tr = crearElemento("tr", "");
+  tr.dataset.id = producto.id;
 
-  const tdId = crearElemento('td', producto.id)
+  const tdId = crearElemento("td", producto.id);
 
-  const tdNombre = crearElemento('td', producto.nombre)
-  tdNombre.classList.add('celda-nombre')
+  const tdNombre = crearElemento("td", producto.nombre);
+  tdNombre.classList.add("celda-nombre");
 
-  const tdCategoria = crearElemento('td', producto.categoria)
+  const tdCategoria = crearElemento("td", producto.categoria);
 
-  const tdPrecio = crearElemento('td', formatearPrecio(producto.precio))
-  tdPrecio.classList.add('celda-precio')
+  const tdPrecio = crearElemento("td", formatearPrecio(producto.precio));
+  tdPrecio.classList.add("celda-precio");
 
-  const tdStock = crearElemento('td', producto.stock)
-  tdStock.classList.add('celda-stock')
+  const tdStock = crearElemento("td", producto.stock);
+  tdStock.classList.add("celda-stock");
 
-  tr.append(tdId, tdNombre, tdCategoria, tdPrecio, tdStock)
+  tr.append(tdId, tdNombre, tdCategoria, tdPrecio, tdStock);
 
-  return tr
-}
-
+  return tr;
+};
 
 /**
  * Sustituye todas las filas del <tbody> de #tabla-productos por las de los productos recibidos.
@@ -149,9 +152,9 @@ export const crearFila = (producto) => {
  */
 export const pintarTabla = (productos) => {
   // Ejercicio 13
-  const tbody = document.querySelector('#tabla-productos tbody')
-  tbody.innerHTML = ''
-  tbody.append(...productos.map(crearFila))
+  const tbody = document.querySelector("#tabla-productos tbody");
+  tbody.innerHTML = "";
+  tbody.append(...productos.map(crearFila));
 };
 
 /**
@@ -162,6 +165,20 @@ export const pintarTabla = (productos) => {
  */
 export const ponerInsignia = (id, enOferta) => {
   // Ejercicios 15 y 19
+  const celda = document.querySelector(
+    `#tabla-productos tbody tr[data-id="${id}"] .celda-nombre`,
+  );
+  if (!celda) return;
+
+  const insignia = celda.querySelector(".insignia");
+
+  if (enOferta && !insignia) {
+    const span = crearElemento("span", "Oferta");
+    span.classList.add("insignia");
+    celda.append(span);
+  } else if (!enOferta && insignia) {
+    insignia.remove();
+  }
 };
 
 /**
@@ -171,6 +188,11 @@ export const ponerInsignia = (id, enOferta) => {
  */
 export const mostrarMensaje = (texto, esCorrecto = true) => {
   // Ejercicio 16
+  const mensajeTabla = document.getElementById("mensaje-tabla");
+  mensajeTabla.textContent = texto;
+  esCorrecto
+    ? (mensajeTabla.style.color = "black")
+    : (mensajeTabla.style.color = "red");
 };
 
 /**
@@ -181,4 +203,5 @@ export const mostrarMensaje = (texto, esCorrecto = true) => {
  */
 export const filaDe = (id) => {
   // Ejercicio 16
+  return document.querySelector(`#tabla-productos tbody tr[data-id="${id}"]`);
 };

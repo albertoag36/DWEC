@@ -33,8 +33,7 @@ export const contarPorCategoria = (productos) =>
   Object.fromEntries(
     CATEGORIAS.map((categoria) => [
       categoria,
-      productos.filter((producto) => producto.categoria === categoria)
-        .length,
+      productos.filter((producto) => producto.categoria === categoria).length,
     ]),
   );
 
@@ -48,99 +47,112 @@ export const obtenerProductoPorId = (productos, id) =>
   productos.find((producto) => producto.id === id);
 
 export const buscarProductos = (productos, nombre) =>
-  nombre.trim() === '' ? productos :
-    productos.filter((producto) => producto.nombre.toLocaleLowerCase().includes(nombre.toLocaleLowerCase()));
+  nombre.trim() === ""
+    ? productos
+    : productos.filter((producto) =>
+        producto.nombre
+          .toLocaleLowerCase()
+          .includes(nombre.toLocaleLowerCase()),
+      );
 
 export const filtrarPorCategoria = (productos, categoria) =>
-  categoria === 'Todas' ? productos : productos.filter((producto) => producto.categoria === categoria);
+  categoria === "Todas"
+    ? productos
+    : productos.filter((producto) => producto.categoria === categoria);
 
-export const ordenarProductos = (productos, campo) => {
+export const ordenarProductos = (productos, campo, checked = false) => {
+  let listaOrdenada = []
   switch (campo) {
-    case 'nombre':
-      return [...productos].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(producto => producto.nombre);
-    case 'precio':
-      return [...productos].sort((a, b) => a.precio - b.precio).map(producto => producto.nombre);
-    case 'stock':
-      return [...productos].sort((a, b) => a.stock - b.stock).map(producto => producto.nombre + '(' + producto.stock + ' uds.)');
+    case "nombre":
+      listaOrdenada = [...productos]
+        .sort((a, b) => a.nombre.localeCompare(b.nombre))
+      break
+    case "precio":
+      listaOrdenada = [...productos]
+        .sort((a, b) => a.precio - b.precio)
+      break
+    case "stock":
+      listaOrdenada = [...productos]
+        .sort((a, b) => a.stock - b.stock)
+      break
     default:
-      return
+      listaOrdenada = []
   }
+  return checked ? listaOrdenada.reverse() : listaOrdenada
 }
 
 export const resumenTienda = (productos) => {
   return {
     productos: productos.length,
-    unidadesStock: productos.reduce((acumulador, producto) => acumulador + producto.stock, 0),
+    unidadesStock: productos.reduce(
+      (acumulador, producto) => acumulador + producto.stock,
+      0,
+    ),
     agotados: productosAgotados(productos).length,
     enOferta: productosEnOferta(productos).length,
     valorAlmacen: valorAlmacen(productos),
-    precioMedio: precioMedio(productos)
-  }
-}
+    precioMedio: precioMedio(productos),
+  };
+};
 
 export const agregarProducto = (productos, producto) => {
-  if (!validarProducto(producto)) return
+  if (!validarProducto(producto)) return;
 
-  return productos.length === 0 ? [
-    ...productos,
-    { ...producto, id: 1, enOferta: false }
-  ] : [
-    ...productos,
-    { ...producto, id: productos[productos.length - 1].id + 1, enOferta: false }
-  ];
-}
+  return productos.length === 0
+    ? [...productos, { ...producto, id: 1, enOferta: false }]
+    : [
+        ...productos,
+        {
+          ...producto,
+          id: productos[productos.length - 1].id + 1,
+          enOferta: false,
+        },
+      ];
+};
 
 export const validarProducto = (producto) => {
-  if (producto.nombre.trim() === '') return false
-  if (!CATEGORIAS.includes(producto.categoria)) return false
-  if (producto.precio < 0) return false
-  if (producto.stock < 0) return false
+  if (producto.nombre.trim() === "") return false;
+  if (!CATEGORIAS.includes(producto.categoria)) return false;
+  if (producto.precio < 0) return false;
+  if (producto.stock < 0) return false;
 
-  return true
+  return true;
+};
+
+export const eliminarProducto = (productos, id) => {
+  return {
+    eliminado: productos.find((producto) => producto.id === id),
+    arrayActualizado: productos.filter((producto) => producto.id !== id),
+  };
+};
+
+export const gestionarStock = (productos, id, unidades, vender) =>{
+  const producto = obtenerProductoPorId(productos, id)
+
+  if (!producto) return
+  if (vender && (unidades > producto.stock || unidades <= 0)) return
+  if (!vender && unidades <= 0) return
+
+  return productos.map((producto) =>
+    producto.id === id
+      ? (vender ? { ...producto, stock: producto.stock - unidades } : { ...producto, stock: producto.stock + unidades })
+      : producto,
+  );
 }
 
-// export const editarProducto = (productos, producto) => {
-//   const cambios = {};
+export const aplicarDescuento= (productos, categoria, descuento) => {
+  if (descuento < 1 && descuento > 100) return;
+  return productos.map((producto) =>
+    producto.categoria === categoria
+      ? {
+          ...producto,
+          precio: producto.precio - (producto.precio - descuento / 100),
+        }
+      : producto,
+  );
+};
 
-//   if ("nombre" in producto) cambios.nombre = producto.nombre;
-//   if ("categoria" in producto) cambios.categoria = producto.categoria;
-//   if ("precio" in producto) cambios.precio = producto.precio;
-//   if ("stock" in producto) cambios.stock = producto.stock;
-//   if ("enOferta" in producto) cambios.enOferta = producto.enOferta;
-
-//   return [...productos].map((p) =>
-//     p.id === producto.id ? { ...p, ...cambios } : p,
-//   );
-// };
-
-// export const eliminarProducto = (productos, id) =>
-//   [...productos].filter((producto) => producto.id !== id);
-
-// export const aniadirStock = (productos, id, cantidad) =>
-//   [...productos].map((producto) =>
-//     producto.id === id
-//       ? { ...producto, stock: producto.stock + cantidad }
-//       : producto,
-//   );
-
-// export const ponerProductoOferta = (productos, id) =>
-//   [...productos].map((producto) =>
-//     producto.id === id ? { ...producto, enOferta: true } : producto,
-//   );
-
-// export const quitarProductoOferta = (productos, id) =>
-//   [...productos].map((producto) =>
-//     producto.id === id ? { ...producto, enOferta: false } : producto,
-//   );
-
-// export const aplicarDescuentoCategoria = (productos, categoria, descuento) => {
-//   if (!CATEGORIAS.includes(categoria)) return;
-//   [...productos].map((producto) =>
-//     producto.categoria === categoria
-//       ? {
-//           ...producto,
-//           precio: producto.precio - (producto.precio - descuento / 100),
-//         }
-//       : producto,
-//   );
-// };
+export const cambiarOferta = (productos, id) =>
+  productos.map((producto) =>
+    producto.id === id ? { ...producto, enOferta: !producto.enOferta } : producto,
+  );

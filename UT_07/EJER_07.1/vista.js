@@ -16,7 +16,7 @@
  * @returns {string}
  */
 export const formatearPrecio = (numero) =>
-  numero.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+  numero.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
 
 /**
  * Crea un elemento con un texto dentro, sin insertarlo en la página.
@@ -26,6 +26,9 @@ export const formatearPrecio = (numero) =>
  */
 export const crearElemento = (etiqueta, texto) => {
   // Ejercicio 4 o 5
+  const elemento = document.createElement(etiqueta);
+  elemento.textContent = texto;
+  return elemento;
 };
 
 /**
@@ -35,8 +38,22 @@ export const crearElemento = (etiqueta, texto) => {
  * @param {string[]} textos
  * @param {string} [mensajeVacio='Sin resultados']
  */
-export const mostrarLista = (lista, textos, mensajeVacio = 'Sin resultados') => {
+export const mostrarLista = (
+  lista,
+  textos,
+  mensajeVacio = "Sin resultados",
+) => {
   // Ejercicio 4 o 5
+  lista.innerHTML = "";
+
+  if (textos.length === 0) {
+    lista.append(crearElemento("li", mensajeVacio));
+    return;
+  }
+
+  textos.forEach((texto) => {
+    lista.append(crearElemento("li", texto));
+  });
 };
 
 /**
@@ -46,6 +63,11 @@ export const mostrarLista = (lista, textos, mensajeVacio = 'Sin resultados') => 
  */
 export const mostrarPares = (dl, pares) => {
   // Ejercicio 7
+  dl.innerHTML = "";
+
+  pares.forEach(([termino, valor]) => {
+    dl.append(crearElemento('dt', termino), crearElemento('dd', valor));
+  });
 };
 
 /**

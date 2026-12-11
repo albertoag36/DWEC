@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1b2230; background: #f7f5ef; }
+.panel { background: #fff; border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 4px #0002; }
+.campo { margin-bottom: .8rem; display: flex; flex-direction: column; gap: .2rem; max-width: 360px; }
+input[type=text], input[type=number], select { padding: .4rem; font-size: 1rem; }
+.herramientas { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+button { padding: .4rem .9rem; font-size: 1rem; cursor: pointer; }
+.errores { color: #b3261e; margin: 0 0 .8rem; padding-left: 1.2rem; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; }
+th { background: #1b2230; color: #fff; }
+.agotado td { color: #999; }
+.oferta { color: #2e7d4f; font-weight: bold; }

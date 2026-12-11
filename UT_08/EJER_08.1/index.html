@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de informática</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <h1>Tienda de informática</h1>
+
+  <section class="panel">
+    <h2>Nuevo producto</h2>
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre">
+      </div>
+      <div class="campo">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria"></select>
+      </div>
+      <div class="campo">
+        <label for="precio">Precio (€)</label>
+        <input type="number" id="precio" name="precio" step="0.01">
+      </div>
+      <div class="campo">
+        <label for="stock">Unidades en stock</label>
+        <input type="number" id="stock" name="stock" value="0">
+      </div>
+      <div class="campo">
+        <label><input type="checkbox" id="oferta" name="oferta"> En oferta</label>
+      </div>
+      <ul id="errores" class="errores"></ul>
+      <button type="submit">Agregar producto</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Productos</h2>
+    <div class="herramientas">
+      <input type="text" id="buscador" placeholder="Buscar por nombre…">
+      <select id="filtro-categoria">
+        <option value="todas">Todas las categorías</option>
+      </select>
+      <select id="orden">
+        <option value="nombre">Ordenar por nombre</option>
+        <option value="precio">Ordenar por precio</option>
+        <option value="stock">Ordenar por stock</option>
+      </select>
+    </div>
+    <p id="resumen"></p>
+    <table>
+      <thead>
+        <tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Oferta</th><th>Acciones</th></tr>
+      </thead>
+      <tbody id="tabla-productos"></tbody>
+    </table>
+  </section>
+</body>
+</html>

@@ -35,8 +35,9 @@ let inventario = productos;
 function actualizarVista() {
   let lista = buscarProductos(inventario, buscador.value);
   // TODO 2: filtra la lista por la categoría elegida en filtroCategoria
+  lista = filtrarPorCategoria(lista, filtroCategoria.value)
   // TODO 3: ordena la lista por el campo elegido en orden
-
+  lista = ordenarProductos(lista, orden.value)
   vista.pintarTabla(lista, cuerpoTabla);
   vista.pintarResumen(lista.length, inventario.length, valorAlmacen(inventario), resumen);
 }
@@ -51,12 +52,46 @@ buscador.addEventListener('input', actualizarVista);
 
 // --- Ejercicio 2: filtrar por categoría ---
 // TODO: escucha el evento 'change' de filtroCategoria
-
+filtroCategoria.addEventListener('change', actualizarVista)
 // --- Ejercicio 3: ordenar ---
 // TODO: escucha el evento 'change' de orden
-
+orden.addEventListener('change', actualizarVista)
 // --- Ejercicio 4: borrar y cambiar oferta (delegación en la tabla) ---
 // TODO: un solo escuchador 'click' en cuerpoTabla
+cuerpoTabla.addEventListener('click', (evento) => {
+  const accion = evento.target.getAttribute('data-accion')
+  if (!accion) return
 
+  const id = Number(evento.target.getAttribute('data-id'))
+
+  if (accion === 'oferta') {
+    inventario = cambiarOferta(inventario, id)
+  }
+
+  if (accion === 'borrar') {
+    inventario = eliminarProducto(inventario, id).arrayActualizado
+  }
+
+  actualizarVista()
+})
 // --- Ejercicio 5: agregar un producto ---
 // TODO: escucha el evento 'submit' de formulario
+formulario.addEventListener('submit', (evento) => {
+  evento.preventDefault()
+  const datos = {
+    nombre: campoNombre.value.trim(),
+    categoria: campoCategoria.value,
+    precio: Number(campoPrecio.value),
+    stock: Number(campoStock.value),
+    enOferta: campoOferta.checked
+  }
+
+  const errores = validarProducto(datos)
+  if (errores.length === 0) {
+    inventario = agregarProducto(inventario,datos)
+    formulario.reset()
+    actualizarVista()
+  }else {
+    vista.pintarErrores(errores, listaErrores)
+  }
+})

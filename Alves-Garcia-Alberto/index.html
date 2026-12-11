@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huerto urbano</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <h1>Huerto urbano</h1>
+
+  <section class="panel">
+    <h2>Nueva planta</h2>
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="20">
+        <small id="contador">20 restantes</small>
+      </div>
+      <div class="campo">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+          <option value="aromática">aromática</option>
+          <option value="flor">flor</option>
+          <option value="hortaliza">hortaliza</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="frecuencia">Riego cada (días)</label>
+        <input type="number" id="frecuencia" name="frecuencia" value="3">
+      </div>
+      <div class="campo">
+        <label><input type="checkbox" id="enflor" name="enflor"> En flor</label>
+      </div>
+      <button type="submit">Plantar</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Plantas</h2>
+    <div class="herramientas">
+      <input type="text" id="buscador" placeholder="Buscar por nombre…">
+      <select id="filtro-tipo">
+        <option value="todos">Todos los tipos</option>
+        <option value="aromática">aromática</option>
+        <option value="flor">flor</option>
+        <option value="hortaliza">hortaliza</option>
+      </select>
+      <label><input type="checkbox" id="solo-sedientas"> Solo las que necesitan riego</label>
+      <select id="orden">
+        <option value="nombre">Ordenar por nombre</option>
+        <option value="diasSinRegar">Ordenar por días sin regar</option>
+      </select>
+    </div>
+    <p id="resumen"></p>
+    <p id="por-tipo"></p>
+    <p id="mensaje" class="mensaje"></p>
+    <table>
+      <thead>
+        <tr><th>Planta</th><th>Tipo</th><th>Sin regar</th><th>Riego cada</th><th>En flor</th><th>Estado</th><th>Acciones</th></tr>
+      </thead>
+      <tbody id="tabla-plantas"></tbody>
+    </table>
+  </section>
+</body>
+</html>
